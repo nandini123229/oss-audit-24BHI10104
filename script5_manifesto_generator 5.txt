@@ -1,0 +1,88 @@
+#!/bin/bash
+# ============================================================
+# Script 5: The Open Source Manifesto Generator
+# Author: [Nandini Chaudhari] | Reg No: [24BHI10104]
+# Course: Open Source Software (OSS NGMC)
+# Chosen Software: Python
+# Description: Asks the user three interactive questions and
+#              composes a personalised open source philosophy
+#              statement, saved to a .txt file.
+# ============================================================
+
+# --- Aliases concept: shortcuts for commonly used echo commands ---
+# In a real shell session you would define: alias greet='echo "  >>>"'
+# Here we demonstrate the concept using a shell function (alias equivalent in scripts)
+greet() {
+    echo "  >>> $1"
+}
+
+# --- Welcome banner ---
+echo "========================================================"
+echo "      THE OPEN SOURCE MANIFESTO GENERATOR"
+echo "      Based on: Python (PSF License)"
+echo "========================================================"
+echo ""
+echo "  Answer three questions to generate your personal"
+echo "  open source philosophy statement."
+echo ""
+
+# --- Interactive input using 'read' with prompt (-p flag) ---
+
+# Question 1: A tool the student uses every day
+read -p "  1. Name one open-source tool you use every day: " TOOL
+
+# Question 2: What freedom means to them in one word
+read -p "  2. In one word, what does 'freedom' mean to you?  " FREEDOM
+
+# Question 3: Something they would build and share freely
+read -p "  3. Name one thing you would build and share freely: " BUILD
+
+echo ""
+greet "Great! Generating your manifesto..."
+echo ""
+
+# --- Date and output file setup ---
+DATE=$(date '+%d %B %Y')                        # Human-readable date (e.g., 29 March 2026)
+TIMESTAMP=$(date '+%Y%m%d_%H%M%S')             # Timestamp for unique filename
+USER_NOW=$(whoami)                               # Current user's name
+OUTPUT="manifesto_${USER_NOW}_${TIMESTAMP}.txt" # Unique output file name
+
+# --- Compose the manifesto paragraph using string concatenation ---
+# Write the header to the output file (> overwrites/creates the file)
+echo "========================================" > "$OUTPUT"
+echo "  MY OPEN SOURCE MANIFESTO" >> "$OUTPUT"
+echo "  Generated: $DATE" >> "$OUTPUT"
+echo "  Author: $USER_NOW" >> "$OUTPUT"
+echo "========================================" >> "$OUTPUT"
+echo "" >> "$OUTPUT"
+
+# Main manifesto paragraph — uses $TOOL, $FREEDOM, $BUILD with >>
+echo "  Every day, I rely on $TOOL — a tool built not for" >> "$OUTPUT"
+echo "  profit, but for people. To me, freedom in software" >> "$OUTPUT"
+echo "  means $FREEDOM. It means that no corporation can lock" >> "$OUTPUT"
+echo "  away knowledge that belongs to everyone." >> "$OUTPUT"
+echo "" >> "$OUTPUT"
+echo "  I am inspired by Python — a language that Guido van" >> "$OUTPUT"
+echo "  Rossum released openly so that every programmer," >> "$OUTPUT"
+echo "  regardless of resources, could learn and build without" >> "$OUTPUT"
+echo "  barriers. That is the spirit I carry forward." >> "$OUTPUT"
+echo "" >> "$OUTPUT"
+echo "  One day, I will build $BUILD — and I will share it" >> "$OUTPUT"
+echo "  freely, just as others have shared with me. Because" >> "$OUTPUT"
+echo "  open source is not just a license. It is a promise:" >> "$OUTPUT"
+echo "  that what I build will outlast me and help others." >> "$OUTPUT"
+echo "" >> "$OUTPUT"
+echo "  Signed: $USER_NOW | $DATE" >> "$OUTPUT"
+echo "========================================" >> "$OUTPUT"
+
+# --- Confirm and display the manifesto ---
+echo "  [✔] Manifesto saved to: $OUTPUT"
+echo ""
+echo "--------------------------------------------------------"
+# cat reads and displays the file contents to the terminal
+cat "$OUTPUT"
+echo "--------------------------------------------------------"
+echo ""
+echo "  Tip: You can share this file or add it to your GitHub"
+echo "  repo as a personal statement of open source values."
+echo "========================================================"

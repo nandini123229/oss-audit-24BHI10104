@@ -1,0 +1,92 @@
+#!/bin/bash
+# ============================================================
+# Script 2: FOSS Package Inspector
+# Author: [Nandini Chaudhari] | Reg No: [24BHI10104]
+# Course: Open Source Software (OSS NGMC)
+# Chosen Software: Python
+# Description: Checks if a FOSS package is installed, shows
+#              its version/license, and prints a philosophy
+#              note using a case statement.
+# Usage: ./script2_package_inspector.sh [package_name]
+#        If no argument given, defaults to 'python3'
+# ============================================================
+
+# --- Set package to inspect; use command-line arg or default to python3 ---
+PACKAGE=${1:-"python3"}   # $1 is the first argument passed; default is python3
+
+echo "========================================================"
+echo "         FOSS PACKAGE INSPECTOR"
+echo "========================================================"
+echo "  Inspecting package: $PACKAGE"
+echo "--------------------------------------------------------"
+
+# --- Check if the package is installed ---
+# Try dpkg first (Debian/Ubuntu), then rpm (RHEL/Fedora/CentOS)
+if dpkg -l "$PACKAGE" &>/dev/null; then
+    # Package found via dpkg (Debian/Ubuntu systems)
+    echo "  [✔] $PACKAGE is INSTALLED (via dpkg)"
+    echo ""
+    echo "  --- Package Details ---"
+    # Extract Version and Description from dpkg output
+    dpkg -l "$PACKAGE" | grep "^ii" | awk '{print "  Version : " $3}'
+    dpkg -s "$PACKAGE" 2>/dev/null | grep -E "^(Version|Homepage|Maintainer)" | sed 's/^/  /'
+
+elif rpm -q "$PACKAGE" &>/dev/null; then
+    # Package found via rpm (RHEL/Fedora systems)
+    echo "  [✔] $PACKAGE is INSTALLED (via rpm)"
+    echo ""
+    echo "  --- Package Details ---"
+    # Pipe rpm query through grep to show Version and License fields
+    rpm -qi "$PACKAGE" | grep -E "^(Version|License|Summary|URL)" | sed 's/^/  /'
+
+else
+    # Package not found on the system
+    echo "  [✗] $PACKAGE is NOT installed on this system."
+    echo ""
+    echo "  To install Python on Debian/Ubuntu:"
+    echo "    sudo apt install python3"
+    echo "  To install Python on RHEL/Fedora:"
+    echo "    sudo dnf install python3"
+fi
+
+echo ""
+echo "--------------------------------------------------------"
+echo "  PHILOSOPHY NOTE"
+echo "--------------------------------------------------------"
+
+# --- case statement: print a philosophy note based on the package name ---
+# The case statement matches common FOSS packages and echoes a note about each
+case "$PACKAGE" in
+    python3 | python)
+        echo "  Python: Born from Guido van Rossum's need for a"
+        echo "  readable scripting language. The PSF License ensures"
+        echo "  Python stays free forever — for everyone, everywhere."
+        ;;
+    httpd | apache2)
+        echo "  Apache: The web server that built the open internet."
+        echo "  Apache 2.0 License allows commercial use with attribution."
+        ;;
+    mysql | mariadb)
+        echo "  MySQL/MariaDB: Open source at the heart of millions of"
+        echo "  web applications. GPL v2 with a dual-license model."
+        ;;
+    vlc)
+        echo "  VLC: Built by students in Paris to stream campus video."
+        echo "  LGPL/GPL ensures it stays free and fully open."
+        ;;
+    firefox)
+        echo "  Firefox: A nonprofit browser fighting for an open web."
+        echo "  MPL 2.0 allows file-level open source sharing."
+        ;;
+    git)
+        echo "  Git: Linus Torvalds built it when BitKeeper revoked"
+        echo "  free access. GPL v2 — freedom born from frustration."
+        ;;
+    *)
+        # Default case for any other package not listed above
+        echo "  '$PACKAGE' is part of the FOSS ecosystem —"
+        echo "  built openly, shared freely, improved collectively."
+        ;;
+esac
+
+echo "========================================================"
